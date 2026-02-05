@@ -1,96 +1,72 @@
-<h1 align="center">
-  <br>
-  <a href="https://leofvo.github.io/go4hackers/"><img src="docs/public/logo.png" width="200px" alt="go4hackers"></a>
-</h1>
+# gobucket
 
-<h4 align="center">go4hackers is a starter template typically made for create open-source tool in Go.</h4>
-<p align="center">
-<img src="https://img.shields.io/github/go-mod/go-version/leofvo/go4hackers?filename=go.mod">
-<a href="https://github.com/leofvo/go4hackers/releases"><img src="https://img.shields.io/github/downloads/leofvo/go4hackers/total">
-<a href="https://github.com/leofvo/go4hackers/graphs/contributors"><img src="https://img.shields.io/github/contributors-anon/leofvo/go4hackers">
-<a href="https://github.com/leofvo/go4hackers/releases/"><img src="https://img.shields.io/github/release/leofvo/go4hackers">
-<a href="https://github.com/leofvo/go4hackers/issues"><img src="https://img.shields.io/github/issues-raw/leofvo/go4hackers">
-<a href="https://github.com/leofvo/go4hackers/discussions"><img src="https://img.shields.io/github/discussions/leofvo/go4hackers">
-<a href="https://twitter.com/leofvo"><img src="https://img.shields.io/twitter/follow/leofvo.svg?logo=twitter"></a>
+S3-compatible bucket dumper/analyzer written in Go.
 
-</p>
-      
-<p align="center">
-  <a href="#how-to-use">How</a> •
-  <a href="#install">Install</a> •
-  <a href="https://leofvo.github.io/go4hackers/">Documentation</a> •
-</p>
+## Features
 
-## How to use
+- List public/authenticated bucket objects
+- List folders only (`--folder-only`)
+- Search object content (`--search`, `--regex`, `--wordlist`)
+- Download objects (`--download`)
+- Bruteforce object keys when listing is blocked (`bruteforce` / `bf`)
+
+## Usage
+
+### List objects
 
 ```bash
-go4hackers -h
+gobucket https://example-bucket-public.s3.amazonaws.com/
 ```
 
-This will display help for the tool. Here are all the switches it supports.
-
-## Install
-
-If you have a [Go](https://golang.org/) environment ready to go (at least go 1.19), it's as easy as:
+### Search for AWS key-like patterns
 
 ```bash
-go install github.com/LeoFVO/go4hackers@latest
+gobucket https://example-bucket-public.s3.amazonaws.com/ \
+  --regex "((?:ASIA|AKIA|AROA|AIDA)([A-Z0-7]{16}))" \
+  --timeout 2m
 ```
 
-PS: You need at least go 1.19 to compile go4hackers.
+### Search output format (`found`)
 
-<details>
-  <summary>Docker</summary>
-  ```bash
-  docker pull ghcr.io/leofvo/go4hackers:latest
-  docker run go4hackers:latest
-  ```
-</details>
+```text
+[FOUND] <name> | <url> | keywords: <word>/<occurrences>, <word>/<occurrences>
+```
 
-<details>
-  <summary>Binary Releases</summary>
-We are now shipping binaries for each of the releases so that you don't even have to build them yourself! How wonderful is that!
+## Installation
 
-If you're stupid enough to trust binaries that I've put together, you can download them from the [releases](https://github.com/LeoFVO/go4hackers/releases) page.
-
-</details>
-<details>
-  <summary>Build from source</summary>
-
-#### Prerequisites
-
-Since this tool is written in [Go](https://golang.org/) you need to install the Go language/compiler/etc. Full details of installation and set up can be found [on the Go language website](https://golang.org/doc/install). Once installed you have two options. You need at least go 1.19 to compile go4hackers.
-
-#### Clone the repository
+### Using `go install`
 
 ```bash
-git clone git@github.com:LeoFVO/go4hackers.git
+go install github.com/leofvo/gobucket@latest
 ```
 
-#### Compiling
-
-`go4hackers` has external dependencies, and so they need to be pulled in first:
+### Build from source
 
 ```bash
-go get && go build
+git clone git@github.com:leofvo/gobucket.git
+cd gobucket
+go build ./...
 ```
 
-This will create a `go4hackers` binary for you. If you want to install it in the `$GOPATH/bin` folder you can run:
+### Docker
 
 ```bash
-go install
+docker pull ghcr.io/leofvo/gobucket:latest
+docker run --rm ghcr.io/leofvo/gobucket:latest -h
 ```
 
-</details>
+## Development
 
-## Setup
+```bash
+gofmt -w .
+go test ./...
+```
 
-### Documentation
+## Documentation
 
-The documentation is available at [https://leofvo.github.io/go4hackers/](https://leofvo.github.io/go4hackers/).
+- Local docs source: `docs/`
+- Published docs: https://leofvo.github.io/gobucket/
 
-In order to deploy documentation for your project, you need to allow github actions to deploy github pages. To do so, go to your repository settings > Pages, and in the `Build and deployment` section, select `Github Actions` as the source.
+## License
 
-# License
-
-go4hackers is distributed under [MIT License](https://github.com/leofvo/go4hackers/blob/main/LICENSE)
+MIT. See `LICENSE`.

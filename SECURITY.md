@@ -18,8 +18,8 @@ reported vulnerability, what to expect if the vulnerability is accepted or
 declined, etc.
 
 
-Please submit your report via the github security advisory panel [here](https://github.com/leofvo/go4hackers/security/advisories/new)
+Please submit your report via the github security advisory panel [here](https://github.com/leofvo/gobucket/security/advisories/new)
 
 Our security team will investigate on your submit and get in touch with you.
 
-Thanks for submitting your report to go4hackers!
+Thanks for submitting your report to gobucket!

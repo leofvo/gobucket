@@ -1,6 +1,6 @@
-module github.com/LeoFVO/go4hackers
+module github.com/leofvo/gobucket
 
-go 1.19
+go 1.25
 
 require github.com/spf13/cobra v1.7.0
 
