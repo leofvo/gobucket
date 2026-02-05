@@ -4,6 +4,7 @@
     "title": "Getting Started"
   },
   "introduction": "Introduction",
+  "examples": "Examples & Use Cases",
   "installation": "Installation",
   "-- API Reference --": {
     "type": "separator",
@@ -13,5 +14,6 @@
   "-- Developer --": {
     "type": "separator",
     "title": "Developer Guide"
-  }
+  },
+  "contribute": "Contribute"
 }

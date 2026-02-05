@@ -1,0 +1,36 @@
+---
+title: "Installation"
+description: "Project setup and installation instructions"
+---
+
+## Using `go install`
+
+```bash
+go install github.com/leofvo/gobucket@latest
+```
+
+## Building From Source
+
+### Prerequisites
+
+- Go 1.25+
+- Git
+
+### Clone the repository
+
+```bash
+git clone git@github.com:leofvo/gobucket.git
+cd gobucket
+```
+
+### Build
+
+```bash
+go build ./...
+```
+
+### Run
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/
+```

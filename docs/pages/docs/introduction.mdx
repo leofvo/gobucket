@@ -1,8 +1,35 @@
-# {process.env.NEXT_PUBLIC_REPOSITORY.split('/')[1]}
+---
+title: "Introduction"
+description: "What gobucket does and quick usage examples"
+---
 
-[Get started →](./docs/introduction.mdx)
+**Welcome to gobucket!**
 
-## Contributing
+`gobucket` is a Go CLI to inspect S3-compatible buckets:
 
-We want to make <span>{process.env.NEXT_PUBLIC_REPOSITORY.split('/')[1]}</span>
-a community-driven tool where everyone should be able to contribute. No matter what type of contribution you want to bring to us, we will consider it for sure. You can learn more about our contribution process in the following [document](./contribute).
+- List objects and folder prefixes
+- Search object content with text, regex, or wordlist
+- Download objects locally
+- Bruteforce object keys when listing is blocked
+
+## Quick Start
+
+### List objects
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/
+```
+
+### Search for AWS access key IDs (regex example)
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/ \
+  --regex "((?:ASIA|AKIA|AROA|AIDA)([A-Z0-7]{16}))" \
+  --timeout 2m
+```
+
+### Search output format (`found`)
+
+```text
+[FOUND] <name> | <url> | keywords: <word>/<occurrences>, <word>/<occurrences>
+```

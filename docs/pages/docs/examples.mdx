@@ -1,0 +1,85 @@
+---
+title: "Examples & Use Cases"
+description: "Pre-defined commands for common security workflows"
+---
+
+## 1) Default listing (quick reconnaissance)
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/
+```
+
+## 2) Folder-only listing
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/ --folder-only
+```
+
+## 3) Search for AWS access key IDs
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/ \
+  --regex "((?:ASIA|AKIA|AROA|AIDA)([A-Z0-7]{16}))" \
+  --timeout 2m
+```
+
+## 4) Search with a wordlist
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/ \
+  --wordlist ./ioc-terms.txt \
+  --timeout 2m
+```
+
+## 5) Search only likely text files
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/ \
+  --regex "(?i)password|secret|token" \
+  --include "\\.(txt|json|env|yaml|yml|log)$" \
+  --text-only
+```
+
+## 6) Download all files
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/ \
+  --download ./dump \
+  --timeout 5m
+```
+
+## 7) Download flattened
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/ \
+  --download ./dump-flat \
+  --flatten \
+  --overwrite
+```
+
+## 8) Bruteforce when listing is blocked
+
+```bash
+gobucket bruteforce https://example-bucket-public.s3.amazonaws.com/ \
+  --wordlist ./keys.txt \
+  --extensions ".txt,.env,.bak" \
+  --method HEAD
+```
+
+## 9) Authenticated bucket
+
+```bash
+gobucket https://example-private-bucket.s3.amazonaws.com/ \
+  --auth-mode sigv4 \
+  --access-key "$AWS_ACCESS_KEY_ID" \
+  --secret-key "$AWS_SECRET_ACCESS_KEY" \
+  --region us-east-1
+```
+
+## 10) Machine-readable JSON output
+
+```bash
+gobucket https://example-bucket-public.s3.amazonaws.com/ \
+  --regex "(?i)secret|token" \
+  --format json
+```
