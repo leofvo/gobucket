@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/LeoFVO/go4hackers/cmd"
+	"github.com/leofvo/gobucket/cmd"
 	"github.com/spf13/cobra/doc"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
@@ -73,7 +73,7 @@ func main() {
 		fmt.Printf("Error walking directory: %s\n", err)
 	}
 
-	if err := os.Rename(path.Join(basePath, fmt.Sprintf("%s.md",repository)), path.Join(basePath, "..", "cli.md")); err != nil {
+	if err := os.Rename(path.Join(basePath, fmt.Sprintf("%s.md", repository)), path.Join(basePath, "..", "cli.md")); err != nil {
 		log.Fatal(err)
 	}
 }
